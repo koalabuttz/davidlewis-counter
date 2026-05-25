@@ -1,4 +1,4 @@
-name = "davidlewis-counter"
+name = "davidlewis-backend"
 main = "worker.js"
 compatibility_date = "2026-05-25"
 
@@ -9,11 +9,18 @@ compatibility_date = "2026-05-25"
 binding = "HITS"
 id = "bd2dbc40219647929963e47cd2ad2402"
 
-# Optional: serve from your own subdomain so the page calls a first-party-ish
-# origin. Requires davidlewis.xyz's DNS zone to be on Cloudflare. If it's not
-# (e.g. DNS lives elsewhere for the GitHub Pages site), skip this and just use
-# the default https://davidlewis-counter.<account>.workers.dev URL.
+# The visitor counter stays on the default workers.dev URL — that's what
+# COUNTER_URL in the site's index.js points at — so it needs no route.
 #
-# [[routes]]
-# pattern = "counter.davidlewis.xyz"
-# custom_domain = true
+# The Atom/RSS feeds, however, must live at davidlewis.xyz/feed.xml + /rss.xml (the
+# paths the site's footer and <link rel="alternate"> advertise). davidlewis.xyz is
+# proxied through Cloudflare, so these zone routes intercept just those two paths at
+# the edge; every other path falls through to the GitHub Pages origin. apex 301s to
+# www, so www routes cover apex hits too.
+[[routes]]
+pattern = "www.davidlewis.xyz/feed.xml"
+zone_name = "davidlewis.xyz"
+
+[[routes]]
+pattern = "www.davidlewis.xyz/rss.xml"
+zone_name = "davidlewis.xyz"
