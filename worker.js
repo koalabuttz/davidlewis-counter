@@ -47,7 +47,8 @@ const SITE = "https://www.davidlewis.xyz"; // canonical (apex 301s to www)
 const AUTHOR = "David Godlewski";
 const FEED_TITLE = "~david — notes";
 const FEED_DESC = "Notes from davidlewis.xyz — Rust, systems, and homebrew on weird hardware.";
-const TTL = 3600; // readers poll infrequently; an hour of edge cache is plenty.
+const TTL = 300; // 5 min — short enough that post edits/new posts surface quickly,
+                 // long enough to shield the PDS from reader-poll churn.
 
 // Read my public posts from the PDS and shape them for a feed. Mirrors the site's
 // normalizePosts (index.js:270) but keeps the FULL publishedAt timestamp (feeds
