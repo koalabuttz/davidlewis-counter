@@ -1,0 +1,19 @@
+name = "davidlewis-counter"
+main = "worker.js"
+compatibility_date = "2026-05-25"
+
+# Single KV namespace holding the hit count.
+# Create it once, then paste the returned id below:
+#   npx wrangler kv namespace create HITS
+[[kv_namespaces]]
+binding = "HITS"
+id = "bd2dbc40219647929963e47cd2ad2402"
+
+# Optional: serve from your own subdomain so the page calls a first-party-ish
+# origin. Requires davidlewis.xyz's DNS zone to be on Cloudflare. If it's not
+# (e.g. DNS lives elsewhere for the GitHub Pages site), skip this and just use
+# the default https://davidlewis-counter.<account>.workers.dev URL.
+#
+# [[routes]]
+# pattern = "counter.davidlewis.xyz"
+# custom_domain = true
