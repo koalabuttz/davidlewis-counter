@@ -2,6 +2,11 @@ name = "davidlewis-backend"
 main = "worker.js"
 compatibility_date = "2026-05-25"
 
+# Cloudflare disables the workers.dev URL by default once a Worker has [[routes]],
+# so opt in explicitly — the counter is served there (see below) and would 404
+# (error 1042) without this.
+workers_dev = true
+
 # Single KV namespace holding the hit count.
 # Create it once, then paste the returned id below:
 #   npx wrangler kv namespace create HITS
@@ -9,8 +14,8 @@ compatibility_date = "2026-05-25"
 binding = "HITS"
 id = "bd2dbc40219647929963e47cd2ad2402"
 
-# The visitor counter stays on the default workers.dev URL — that's what
-# COUNTER_URL in the site's index.js points at — so it needs no route.
+# The visitor counter is served from the workers.dev URL (enabled above) — that's
+# what COUNTER_URL in the site's index.js points at — so it needs no route.
 #
 # The Atom/RSS feeds, however, must live at davidlewis.xyz/feed.xml + /rss.xml (the
 # paths the site's footer and <link rel="alternate"> advertise). davidlewis.xyz is
